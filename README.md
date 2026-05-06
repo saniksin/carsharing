@@ -41,7 +41,7 @@
 ## Запуск
 
 ```bash
-cd /home/saniksin/education/kursova/mobile_app
+cd carsharing
 docker compose up -d --build
 ```
 
