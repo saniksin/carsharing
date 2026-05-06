@@ -1,0 +1,9 @@
+node_modules
+dist
+.playwright-mcp
+.git
+api
+db
+*.png
+README.md
+app_screen_*.png

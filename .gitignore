@@ -1,0 +1,29 @@
+# Node / Vite
+node_modules/
+dist/
+*.log
+.vite/
+
+# Python (якщо колись запустиш api локально без docker)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Docker — дані БД зберігаються у named volume, у git не потрапляють
+# (volume лежить у /var/lib/docker/volumes/, не в проекті)
+
+# Скріни Playwright з тестування
+.playwright-mcp/
+app_screen_*.png
+db_app_*.png
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Локальні env-перезаписи (якщо колись зʼявляться)
+.env
+.env.local

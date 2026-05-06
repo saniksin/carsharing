@@ -1,0 +1,50 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: carsharing-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: carsharing
+    ports:
+      - "3308:3306"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - ./db/client.cnf:/etc/mysql/conf.d/client.cnf:ro
+      - carsharing-data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    container_name: carsharing-api
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASS: rootpass
+      DB_NAME: carsharing
+      CURRENT_CLIENT_ID: 1
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: carsharing-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  carsharing-data:
